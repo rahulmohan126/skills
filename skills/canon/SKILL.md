@@ -8,10 +8,27 @@ argument-hint: "[page, module, or flow] [what to change]"
 
 The **canon** is the project's authority on what its interface should be. The user may call it the bible, the principles, or the spec. The current screen only shows what got built. When the two disagree, the canon wins.
 
-Rebuilding from a canon goes wrong in two ways, and the order of the steps below exists to prevent both:
+Rebuilding from a canon goes wrong in three ways, and the steps below exist to prevent them:
 
 - **Polishing what is there.** Start from the current screen and everything on it survives, tidier. So the brief comes from the canon first, and each existing element has to earn its way back in.
 - **Printing the canon on the screen.** The canon talks to you, not to the people using the product. A rule becomes something the screen does, never a caption that explains the rule.
+- **Filling the screen with justified things.** Each element earns its place alone, and together they bury the answer. So the screen is also judged whole, by the five-second test.
+
+## The five-second test
+
+Every screen has to pass this, whether or not the canon asks for it: someone who has never seen the screen looks at it for five seconds, opens nothing, and can say what it is telling them, how much it matters, and what to do next.
+
+It judges the **face**, which is everything that shows before anyone opens anything.
+
+- **Answers on the face, reasons one step in.** The face holds what each thing is, how big it is, the next act, and whatever would mislead or come too late if it were hidden. Explanations, evidence, and second-choice actions wait until the person opens the item.
+- **Phrases on the face, sentences inside.** A name and a figure do the work of a paragraph.
+- **Everything once.** Let a title and its figure carry what a caption would repeat, and let one control serve a whole list where each row would carry its own copy.
+- **One shape per list.** Names run down one edge and figures down the other, so the eye goes down instead of across.
+- **A short run.** Group what one act would fix, show the few that matter most, and count the rest.
+
+Values in aligned columns scan well, so a dense table or board can pass. Prose and repetition are what fail.
+
+The test decides form and place inside the edge of the request, never whether something exists. Moving a thing one step in is your call. Removing it is a cut, and goes through step 4. Shorten words only where the screen owns them: where the project says text is shown as sent, place it well and report that its source is too long. If the canon wants something on the face that fails the test, ask at the gate.
 
 ## 1. Load the canon
 
@@ -32,7 +49,7 @@ Sort what you read by what it **governs**:
 | Voice | The words, their tone, and their format |
 | Look | Type, color, spacing, components, and motion |
 
-Most canons govern only some of these. For the rest, follow the project: its agent docs, its components, and the screens next to the target. **When nothing governs purpose, the target's content and functions stay as they are,** and only the governed areas change. A fault you find in the content, such as a made-up value, goes in the report.
+Most canons govern only some of these. For the rest, follow the project: its agent docs, its components, and the screens next to the target. **When nothing governs purpose, the target's content and functions stay as they are,** and only the governed areas change, along with what the five-second test moves or shortens. A fault you find in the content, such as a made-up value, goes in the report.
 
 The canon is read-only. Where it contradicts itself, leaves something undecided, or looks wrong, raise it with the user instead of editing it or picking a side quietly.
 
@@ -66,7 +83,7 @@ Write it from the canon alone, before studying what the current screen contains.
 
 - **Who and when.** The person, the moment, and the device or posture if the canon gives one
 - **Job.** The one question the screen answers or the task it finishes, in a sentence
-- **Must have.** The least that does the job, ranked by importance
+- **Must have.** The least that does the job, ranked by importance, each marked *face* or *inside* by the five-second test. Needing a thing does not put it on the face
 - **Keep out.** What the canon bars here, by name or by a general rule
 - **Who does what.** Where the system's work ends and the person's begins
 - **States.** What shows when nothing needs attention, when much does, and when data is empty, loading, missing, stale, or failed, wherever that can happen here
@@ -88,13 +105,15 @@ Trace in both directions:
 
 If the canon defines its own way to audit a screen, use it to judge each element. An audit like that usually finds only what should go, so still trace the brief back to the screen to find what is missing.
 
+Then give the whole screen the five-second test, since elements that each earn a line can still fail it together.
+
 Give each a verdict in a table of element, location, canon, and verdict:
 
 | Verdict | When |
 | --- | --- |
 | Keep | It does a brief line's job as it stands, or the job can't be done without it |
 | Change | Right job, wrong amount, rank, form, or words |
-| Move | It has a job, but not here or not first. Landing outside the edge needs a yes |
+| Move | It has a job, but not here, not first, or not on the face. Landing outside the edge needs a yes |
 | Cut | It answers no line, or the canon bars it |
 | Add | A brief line that nothing answers |
 
@@ -102,9 +121,9 @@ Keep two kinds of cut apart: what the canon **bars**, and what it is only **sile
 
 The code and data will raise questions that the canon alone didn't. Add them to Open.
 
-Let the verdicts decide the size of the change. Mostly keep means editing in place. A wrong job, or mostly cut and change, means rebuilding. If the screen already matches, say that and stop. If the user asked only for an audit, the trace and what you would change are the result, so stop there too.
+Let the verdicts decide the size of the change. Mostly keep means editing in place. A wrong job, or mostly cut and change, means rebuilding. If the screen already matches and passes the five-second test, say that and stop. If the user asked only for an audit, the trace and what you would change are the result, so stop there too.
 
-For a rebuild, sketch the new screen from the brief's ranking, top to bottom, as if the old layout had never existed.
+For a rebuild, sketch the new screen from the brief's ranking, top to bottom, as if the old layout had never existed. Draw its face, then what one item opens to. Use real strings from the product, the longest included, and as many items as it really has, at the width the brief's person uses. A sketch in ideal words wins a yes that the data can't keep.
 
 ### The gate
 
@@ -141,9 +160,10 @@ Judge the rendered screen, not the code, at the size the brief's person uses. If
 
 1. **Brief to screen.** Take each line in turn and point to where you saw it hold, in every state.
 2. **Screen to brief.** Take each element in turn and name its line. Whatever has none goes, including anything you added along the way, unless a line can't hold without it.
-3. **Project checks.** Run its types, lint, and tests. Update tests that asserted on something cut, and name them in the report. Any other failure is a bug in the rebuild.
+3. **Five-second test.** Give a fresh subagent a screenshot of the face and the section above, and nothing about the work, because you already know what every line means. Ask what the screen is telling them, how much it matters, what they would do first, what slowed them down, and whether it passes. For a small edit, or with no subagent, do it yourself: for every sentence and every repeated control on the face, name why it can't wait until something is opened. Being shorter than the old screen is not a pass.
+4. **Project checks.** Run its types, lint, and tests. Update tests that asserted on something cut, and name them in the report. Any other failure is a bug in the rebuild.
 
-Fix and repeat until all three pass. If you could not render the screen or reach a state, say which lines are unverified.
+Fix and repeat until all four pass. If you could not render the screen or reach a state, say which lines are unverified.
 
 If the canon doesn't govern look, the project has no design system, and the result still looks generic, suggest the `unslop` skill as a follow-up when it is installed.
 
