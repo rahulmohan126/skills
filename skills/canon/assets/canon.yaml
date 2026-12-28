@@ -1,0 +1,15 @@
+# Which documents are this project's bible. Read by the /canon skill.
+# When two sources disagree, the one that governs the topic wins, then the earlier one.
+sources:
+  - path: docs/bible.md # a file or a folder, relative to this file
+    governs: [purpose] # purpose, behavior, voice, look: any that apply
+
+# Optional. What it takes to see a screen that the repo doesn't make obvious:
+# the command, the URL, which account or seed data to use. No passwords.
+# view: npm run dev, then http://localhost:3000, signed in as the demo owner
+
+# plan: show the plan and wait for a yes. none: go straight to building.
+approve: plan
+
+# Optional. Standing decisions that narrow, override, or fill gaps in the sources.
+notes: []
