@@ -10,6 +10,8 @@ Add this repo as a marketplace, then install any skill by name:
 /plugin marketplace add rahulmohan126/skills
 /plugin install prod-readiness@rahul-skills
 /plugin install execution-protocol@rahul-skills
+/plugin install canon@rahul-skills
+/plugin install canon-unslop@rahul-skills
 ```
 
 Or from a terminal:
@@ -18,6 +20,14 @@ Or from a terminal:
 claude plugin marketplace add rahulmohan126/skills
 claude plugin install prod-readiness@rahul-skills
 claude plugin install execution-protocol@rahul-skills
+claude plugin install canon@rahul-skills
+claude plugin install canon-unslop@rahul-skills
+```
+
+`canon-unslop` runs two other skills, so install `canon` with it, along with [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky:
+
+```bash
+claude plugin install unslop --marketplace heydamir/unslop
 ```
 
 Once installed, skills trigger on their own when a request matches. You can also ask for one by name.
@@ -28,6 +38,8 @@ Once installed, skills trigger on their own when a request matches. You can also
 |---|---|
 | [prod-readiness](skills/prod-readiness/) | Checks whether a React app (Next.js, Astro, Vite) is ready for production. Runs ~50 launch, SEO and security checks against the source and, optionally, a live URL. Writes a pass/fail report with evidence and offers to apply fixes. |
 | [execution-protocol](skills/execution-protocol/) | A plan → tests → implement → verify loop for building features and fixing bugs. Writes a behavior-level plan with testable success criteria, writes tests from the plan before any implementation, then implements and loops until everything passes. Complex plans split test writing and implementation across separate subagents. |
+| [canon](skills/canon/) | Rebuilds a page, module, or flow from your project's bible, the document that says what the product is for and what belongs on screen. Writes a brief from the bible before studying the current screen, traces every element against it, and waits for your approval before it rebuilds. The result has to make sense to someone new within five seconds. |
+| [canon-unslop](skills/canon-unslop/) | Runs canon, then unslop, on the same screen: canon settles what belongs on it, then unslop fixes how it looks. Checks every state after each step, and stops for your approval before rebuilding and again before polishing. Needs both skills installed. |
 
 <!-- Add a row here for each new skill. -->
 
@@ -42,6 +54,7 @@ Once installed, skills trigger on their own when a request matches. You can also
 │       ├── SKILL.md         # frontmatter (name, description) + instructions
 │       ├── references/      # docs the skill loads when it needs them
 │       ├── scripts/         # helper scripts the skill runs
+│       ├── assets/          # templates the skill copies into a project
 │       └── evals/           # test cases (claude plugin eval format)
 ```
 
