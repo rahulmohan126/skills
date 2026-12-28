@@ -30,7 +30,28 @@ claude plugin install canon-unslop@rahul-skills
 claude plugin install unslop --marketplace heydamir/unslop
 ```
 
+You only need to install a skill once: it then works in every repo on your computer. Run `/reload-plugins` in any session that was already open.
+
 Once installed, skills trigger on their own when a request matches. You can also ask for one by name.
+
+### Share a skill through a repo
+
+To turn a skill on for everyone who works in a repo, run this from its root folder and commit `.claude/settings.json`:
+
+```bash
+claude plugin install <skill-name>@rahul-skills --scope project
+```
+
+Each teammate then adds the marketplace and runs the same install command once in their own copy.
+
+### Update
+
+```bash
+claude plugin marketplace update rahul-skills
+claude plugin update <skill-name>@rahul-skills
+```
+
+Then start a new session to use the new version.
 
 ## Available skills
 
@@ -80,6 +101,19 @@ Each skill is its own plugin, so people can install them one at a time. To try a
 ```bash
 ln -s "$PWD/skills/<skill-name>" ~/.claude/skills/<skill-name>
 ```
+
+Edits to a linked skill take effect without publishing. Remove the link before you install the plugin, or the skill shows up twice:
+
+```bash
+rm ~/.claude/skills/<skill-name>
+```
+
+## Changing a skill
+
+1. Edit the files in `skills/<skill-name>/`.
+2. Raise its `version` in `.claude-plugin/marketplace.json`. Installed copies only update when the version changes.
+3. Validate with `claude plugin validate .`, then push to `main`.
+4. [Update](#update) your own copy.
 
 ## Testing
 
